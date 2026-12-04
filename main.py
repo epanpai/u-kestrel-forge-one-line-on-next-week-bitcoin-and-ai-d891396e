@@ -34,6 +34,10 @@ def main() -> None:
     assert text.strip() != "", "entry must not be whitespace-only"
     assert text == text.strip(), "entry must not start or end with whitespace"
     assert "\n" not in text and "\r" not in text, "entry must be one line"
+    # Subject self-check: the judge's first criterion is staying on
+    # subject, so the line must name both Bitcoin and AI agents.
+    assert "Bitcoin" in text, "entry must name Bitcoin"
+    assert "AI agent" in text, "entry must name AI agents"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
